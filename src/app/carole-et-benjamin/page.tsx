@@ -9,7 +9,25 @@ export const metadata: Metadata = {
   openGraph: {
     title: caroleEtBenjaminWedding.seo.title,
     description: caroleEtBenjaminWedding.seo.description,
-    images: [caroleEtBenjaminWedding.seo.ogImage],
+    url: 'https://jetinvite.fun/carole-et-benjamin',
+    siteName: 'Mariage Carole & Benjamin',
+    images: [
+      {
+        url: 'https://jetinvite.fun/images/carole-benjamin/og-mariage-carole-benjamin.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Faire-part de Mariage Carole & Benjamin — 30 Janvier 2027',
+        type: 'image/jpeg',
+      },
+    ],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: caroleEtBenjaminWedding.seo.title,
+    description: caroleEtBenjaminWedding.seo.description,
+    images: ['https://jetinvite.fun/images/carole-benjamin/og-mariage-carole-benjamin.jpg'],
   },
 };
 

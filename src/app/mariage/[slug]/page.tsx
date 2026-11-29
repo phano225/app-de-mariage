@@ -21,13 +21,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const wedding = getWeddingBySlug(slug);
   if (!wedding) return {};
 
+  const ogUrl = wedding.seo.ogImage.startsWith('http')
+    ? wedding.seo.ogImage
+    : `https://jetinvite.fun${wedding.seo.ogImage.startsWith('/') ? '' : '/'}${wedding.seo.ogImage}`;
+
   return {
     title: wedding.seo.title,
     description: wedding.seo.description,
     openGraph: {
       title: wedding.seo.title,
       description: wedding.seo.description,
-      images: [wedding.seo.ogImage],
+      url: `https://jetinvite.fun/mariage/${wedding.slug}`,
+      siteName: `Mariage ${wedding.coupleNames.display}`,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: `Faire-part de Mariage ${wedding.coupleNames.display}`,
+          type: 'image/jpeg',
+        },
+      ],
+      type: 'website',
+      locale: 'fr_FR',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: wedding.seo.title,
+      description: wedding.seo.description,
+      images: [ogUrl],
     },
   };
 }
