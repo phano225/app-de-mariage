@@ -5,9 +5,9 @@ import { weddingRegistry, getWeddingBySlug } from '@/data/wedding-config';
 import WeddingPageClient from './WeddingPageClient';
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -17,7 +17,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const wedding = getWeddingBySlug(params.slug);
+  const { slug } = await params;
+  const wedding = getWeddingBySlug(slug);
   if (!wedding) return {};
 
   return {
@@ -31,8 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function DynamicWeddingPage({ params }: Props) {
-  const wedding = getWeddingBySlug(params.slug);
+export default async function DynamicWeddingPage({ params }: Props) {
+  const { slug } = await params;
+  const wedding = getWeddingBySlug(slug);
 
   if (!wedding) {
     notFound();

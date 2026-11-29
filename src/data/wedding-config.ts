@@ -346,8 +346,13 @@ export const weddingRegistry: Record<string, WeddingConfig> = {
   'demo': demoWeddingConfig,
   'aicha-et-ibrahim': demoWeddingConfig,
   'carole-et-benjamin': caroleEtBenjaminWedding,
+  'carole-benjamin': caroleEtBenjaminWedding,
+  'carole': caroleEtBenjaminWedding,
+  'benjamin': caroleEtBenjaminWedding,
 };
 
-export function getWeddingBySlug(slug: string): WeddingConfig {
-  return weddingRegistry[slug] || demoWeddingConfig;
+export function getWeddingBySlug(slug?: string): WeddingConfig {
+  if (!slug) return demoWeddingConfig;
+  const clean = decodeURIComponent(slug).toLowerCase().trim();
+  return weddingRegistry[clean] || weddingRegistry[slug] || demoWeddingConfig;
 }

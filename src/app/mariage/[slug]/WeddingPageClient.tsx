@@ -6,6 +6,7 @@ import { WeddingConfig } from '@/data/wedding-config';
 import { EnvelopeAnimation } from '@/components/EnvelopeAnimation';
 import { AudioPlayer } from '@/components/AudioPlayer';
 import { InvitationCover } from '@/components/InvitationCover';
+import { EngagementSection } from '@/components/EngagementSection';
 import { InvitationMessage } from '@/components/InvitationMessage';
 import { WeddingCountdown } from '@/components/WeddingCountdown';
 import { WeddingSchedule } from '@/components/WeddingSchedule';
@@ -57,6 +58,7 @@ export default function WeddingPageClient({ wedding }: Props) {
             className="w-full flex flex-col"
           >
             <InvitationCover wedding={wedding} />
+            {wedding.slug === 'carole-et-benjamin' && <EngagementSection wedding={wedding} />}
             <InvitationMessage wedding={wedding} />
             <WeddingCountdown wedding={wedding} />
             <WeddingSchedule wedding={wedding} />
